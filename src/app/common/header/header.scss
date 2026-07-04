@@ -72,6 +72,16 @@ header {
           justify-content: center;
           cursor: pointer;
 
+          .icon {
+            width: 16px;
+            height: 16px;
+            color: #9ca3af;
+
+            &.active {
+              color: #fff;
+            }
+          }
+
           &.active {
             background: #6c63ff;
             color: #fff;
@@ -93,7 +103,6 @@ header {
         display: flex;
         align-items: center;
         gap: 4px;
-        color: #00c2ff;
         height: 34px;
 
         .icon {

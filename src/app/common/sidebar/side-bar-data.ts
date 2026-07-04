@@ -22,7 +22,7 @@ export const mainMenuItems = [
   {
     title: 'User Profile',
     icon: 'icon-user',
-    route: '/admin/profile',
+    route: '/admin/user-profile',
   },
 ];
 

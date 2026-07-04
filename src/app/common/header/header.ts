@@ -16,11 +16,10 @@ export class Header {
   themeData = [
     {
       id: 1,
-      activeIcon: 'icons/light-active.svg',
-      inactiveIcon: 'icons/light.svg',
+      icon: 'icon-light',
       value: 'light',
     },
-    { id: 2, activeIcon: 'icons/dark-active.svg', inactiveIcon: 'icons/dark.svg', value: 'dark' },
+    { id: 2, icon: 'icon-dark', value: 'dark' },
   ];
 
   private now = toSignal(
@@ -75,7 +74,7 @@ export class Header {
       '/admin/user-management': 'User Management',
       '/admin/client-details': 'Client Details',
       '/admin/my-details': 'My Details',
-      '/admin/profile': 'User Profile',
+      '/admin/user-profile': 'User Profile',
       '/admin/bill-management': 'Bill Management',
       '/admin/my-cost': 'My Cost',
 

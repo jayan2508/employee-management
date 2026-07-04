@@ -56,6 +56,13 @@ export const routes: Routes = [
           import('./features/components/admin/my-details/my-details').then((m) => m.MyDetails),
       },
       {
+        path: 'admin/user-profile',
+        loadComponent: () =>
+          import('./features/components/admin/user-profile/user-profile').then(
+            (m) => m.UserProfile,
+          ),
+      },
+      {
         path: 'admin/bill-management',
         loadComponent: () =>
           import('./features/components/admin/bill-management/bill-management').then(

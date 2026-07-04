@@ -14,10 +14,13 @@
             }"
             (click)="toggleTheme(item.value)"
           >
-            <img
-              [src]="item.value === selectedTheme ? item.activeIcon : item.inactiveIcon"
-              alt=""
-            />
+            <span
+              class="icon"
+              [class]="item.icon"
+              [ngClass]="{
+                active: item.value === selectedTheme,
+              }"
+            ></span>
           </li>
         }
       </ul>

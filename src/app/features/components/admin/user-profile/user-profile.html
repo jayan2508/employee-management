@@ -1,1 +1,181 @@
-<p>user-profile works!</p>
+<div class="page-wrapper">
+  <form nz-form [formGroup]="employeeForm" (ngSubmit)="save()">
+    <div class="profile-container">
+      <!-- LEFT SIDE -->
+      <div class="left-section">
+        <!-- Personal Information -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">
+              <span class="icon icon-user"></span>
+            </div>
+            <h3>Personal Information</h3>
+          </div>
+
+          <div class="grid-2">
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzRequired]="true">First Name</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="firstName" placeholder="e.g Sophia" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzRequired]="true">Last Name</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="lastName" placeholder="e.g Chen" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzRequired]="true">Email Address</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="email" placeholder="sophia@company.com" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label>Phone Number</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="phoneNumber" placeholder="+1 (555) 000-0000" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <!-- <nz-form-item nzLayout="vertical">
+              <nz-form-label>Date of Birth</nz-form-label>
+              <nz-form-control>
+                <nz-date-picker formControlName="dob" nzPlaceHolder="MM/DD/YYYY"> </nz-date-picker>
+              </nz-form-control>
+            </nz-form-item> -->
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label>Gender</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="gender">
+                  <nz-option nzValue="male" nzLabel="Male"></nz-option>
+                  <nz-option nzValue="female" nzLabel="Female"></nz-option>
+                  <nz-option nzValue="other" nzLabel="Other"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <nz-form-item nzLayout="vertical">
+            <nz-form-label>Home Address</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="address" placeholder="123 Main Street, City" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <!-- Employment Details -->
+        <div class="card">
+          <div class="card-header employment">
+            <div class="card-icon">
+              <span class="icon icon-bag"></span>
+            </div>
+            <h3>Employment Details</h3>
+          </div>
+
+          <div class="grid-2">
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzRequired]="true">Job Title</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="jobTitle" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzRequired]="true">Department</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="department">
+                  <nz-option nzValue="IT" nzLabel="IT"></nz-option>
+                  <nz-option nzValue="HR" nzLabel="HR"></nz-option>
+                  <nz-option nzValue="Finance" nzLabel="Finance"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label>Employment Type</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="employmentType">
+                  <nz-option nzValue="Full-time" nzLabel="Full-time"></nz-option>
+                  <nz-option nzValue="Part-time" nzLabel="Part-time"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label>Work Location</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="workLocation">
+                  <nz-option nzValue="Office - HQ" nzLabel="Office - HQ"></nz-option>
+                  <nz-option nzValue="Remote" nzLabel="Remote"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <!-- <nz-form-item nzLayout="vertical">
+              <nz-form-label>Start Date</nz-form-label>
+              <nz-form-control>
+                <nz-date-picker formControlName="startDate"></nz-date-picker>
+              </nz-form-control>
+            </nz-form-item> -->
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label>Employee ID</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="employeeId" readonly />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label>Reports To</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="manager">
+                  <nz-option nzValue="1" nzLabel="John Doe"></nz-option>
+                  <nz-option nzValue="2" nzLabel="Alex Smith"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item nzLayout="vertical">
+              <nz-form-label [nzRequired]="true">Role</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="role">
+                  <nz-option nzValue="Employee" nzLabel="Employee"></nz-option>
+                  <nz-option nzValue="Admin" nzLabel="Admin"></nz-option>
+                  <nz-option nzValue="Manager" nzLabel="Manager"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="right-section">
+        <!-- Upload -->
+        <div class="card profile-card">
+          <div class="upload-circle">
+            <span nz-icon nzType="camera"></span>
+          </div>
+
+          <button nz-button nzType="default">Upload Photo</button>
+        </div>
+
+        <!-- Status -->
+        <div class="card">
+          <h3>Employee Status</h3>
+
+          <nz-radio-group formControlName="status">
+            <label nz-radio nzValue="active">Active</label>
+            <label nz-radio nzValue="leave">On Leave</label>
+            <label nz-radio nzValue="inactive">Inactive</label>
+          </nz-radio-group>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

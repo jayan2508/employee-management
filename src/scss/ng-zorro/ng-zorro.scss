@@ -147,12 +147,26 @@
           &.collapsed-btn {
             position: absolute;
             top: 50%;
-            left: -16px;
+            left: -12px;
             transform: translateY(-50%);
             border: none;
             background-color: #6c63ff;
-            font-size: 18px;
             cursor: pointer;
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .icon {
+              transition: transform 0.3s ease;
+
+              &.rotate {
+                transform: rotate(180deg);
+              }
+            }
           }
         }
       }

@@ -1,60 +1,40 @@
-export const SidebarItem: any[] = [
+export const mainMenuItems = [
   {
-    id: 1,
-    label: 'Dashboard',
-    icon: 'dashboard',
-    route: 'dashboard',
+    title: 'Dashboard',
+    icon: 'icon-dashboard',
+    route: '/admin/dashboard',
   },
   {
-    id: 2,
-    label: 'Users',
-    icon: 'users',
-    route: 'users',
+    title: 'User Management',
+    icon: 'icon-users',
+    route: '/admin/user-management',
   },
   {
-    id: 12,
-    label: 'Profile',
-    icon: 'user',
-    route: 'profile',
+    title: 'Client Details',
+    icon: 'icon-client-details',
+    route: '/admin/client-details',
   },
   {
-    id: 3,
+    title: 'My Details',
+    icon: 'icon-my-details',
+    route: '/admin/my-details',
+  },
+  {
+    title: 'User Profile',
+    icon: 'icon-user',
+    route: '/admin/profile',
+  },
+];
 
-    label: 'Products',
-    icon: 'school',
-    route: 'products',
+export const financeMenuItems = [
+  {
+    title: 'Bill Management',
+    icon: 'icon-bill-management',
+    route: '/admin/bill-management',
   },
   {
-    id: 4,
-
-    label: 'Orders',
-    icon: 'calendar-range',
-    route: 'orders',
-  },
-  {
-    id: 5,
-
-    label: 'Reports',
-    icon: 'clock',
-    route: 'reports',
-  },
-  {
-    id: 6,
-
-    label: 'Settings',
-    icon: 'settings',
-    route: 'settings',
-    children: [
-      {
-        label: 'Profile',
-        icon: 'profile',
-        route: '/settings/profile',
-      },
-      {
-        label: 'Security',
-        icon: 'security',
-        route: '/settings/security',
-      },
-    ],
+    title: 'My Cost',
+    icon: 'icon-cost',
+    route: '/admin/my-cost',
   },
 ];

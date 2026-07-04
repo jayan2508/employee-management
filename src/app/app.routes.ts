@@ -37,6 +37,37 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'admin/user-management',
+        loadComponent: () =>
+          import('./features/components/admin/user-management/user-management').then(
+            (m) => m.UserManagement,
+          ),
+      },
+      {
+        path: 'admin/client-details',
+        loadComponent: () =>
+          import('./features/components/admin/client-details/client-details').then(
+            (m) => m.ClientDetails,
+          ),
+      },
+      {
+        path: 'admin/my-details',
+        loadComponent: () =>
+          import('./features/components/admin/my-details/my-details').then((m) => m.MyDetails),
+      },
+      {
+        path: 'admin/bill-management',
+        loadComponent: () =>
+          import('./features/components/admin/bill-management/bill-management').then(
+            (m) => m.BillManagement,
+          ),
+      },
+      {
+        path: 'admin/my-cost',
+        loadComponent: () =>
+          import('./features/components/admin/my-cost/my-cost').then((m) => m.MyCost),
+      },
+      {
         path: 'user/dashboard',
         loadComponent: () =>
           import('./features/components/user/user-dashboard/user-dashboard').then(

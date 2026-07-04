@@ -1,7 +1,8 @@
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, interval, map, startWith } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { interval, map, startWith } from 'rxjs';
 
 @Component({
   selector: 'app-header',
@@ -10,6 +11,7 @@ import { interval, map, startWith } from 'rxjs';
   styleUrl: './header.scss',
 })
 export class Header {
+  pageTitle = 'Dashboard';
   selectedTheme = 'light';
   themeData = [
     {
@@ -55,7 +57,34 @@ export class Header {
     });
   }
 
-  constructor() {}
+  constructor(private router: Router) {}
+
+  ngOnInit(): void {
+    this.setPageTitle(this.router.url);
+
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => {
+        this.setPageTitle(event.urlAfterRedirects);
+      });
+  }
+
+  setPageTitle(url: string): void {
+    const titles: Record<string, string> = {
+      '/admin/admin-dashboard': 'Dashboard',
+      '/admin/user-management': 'User Management',
+      '/admin/client-details': 'Client Details',
+      '/admin/my-details': 'My Details',
+      '/admin/profile': 'User Profile',
+      '/admin/bill-management': 'Bill Management',
+      '/admin/my-cost': 'My Cost',
+
+      '/user/user-dashboard': 'Dashboard',
+      '/user/profile': 'Profile',
+    };
+
+    this.pageTitle = titles[url] ?? 'Dashboard';
+  }
 
   toggleTheme(theme: string): void {
     this.selectedTheme = theme;

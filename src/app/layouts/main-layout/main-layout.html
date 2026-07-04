@@ -1,22 +1,6 @@
-<!-- <div class="main-layout">
-  <aside class="sidebar">
-    <app-sidebar></app-sidebar>
-  </aside>
-
-  <div class="main-wrapper">
-    <header class="header">
-      <app-header></app-header>
-    </header>
-
-    <main class="content">
-      <router-outlet></router-outlet>
-    </main>
-  </div>
-</div> -->
-
 <nz-layout class="main-layout">
-  <nz-sider nzCollapsible [(nzCollapsed)]="isCollapsed" [nzTrigger]="null">
-    <app-sidebar></app-sidebar>
+  <nz-sider nzCollapsible [(nzCollapsed)]="isCollapsed" [nzTrigger]="null" [nzWidth]="280">
+    <app-sidebar [isCollapsed]="isCollapsed"></app-sidebar>
   </nz-sider>
   <nz-layout>
     <nz-header>
@@ -27,7 +11,12 @@
         class="collapsed-btn"
         (click)="isCollapsed = !isCollapsed"
       >
-        >
+        <span
+          class="icon icon-chevron-right"
+          [ngClass]="{
+            rotate: isCollapsed,
+          }"
+        ></span>
       </button>
       <app-header></app-header>
     </nz-header>

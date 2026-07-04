@@ -1,0 +1,298 @@
+<section class="main-login-container">
+  <div class="content-wrap">
+    <div class="login-section">
+      <section class="left-section">
+        <div class="left-content">
+          <div class="logo-name">
+            <div class="logo">
+              <img src="/icons/login-logo.svg" alt="" />
+            </div>
+            <span class="title">Nirvaana House</span>
+          </div>
+          <div class="details-content">
+            <div class="description">
+              <div class="badge">
+                <span class="dot"></span>
+                <span class="badge-title">Trusted by 12,000+ companies worldwide</span>
+              </div>
+              <h1 class="main-title">Your People.<br />Your Power.</h1>
+              <p class="sub-description">
+                Streamline HR, payroll, attendance and onboarding — all in one intelligent platform
+                built for modern teams.
+              </p>
+            </div>
+            <!-- <div class="message">
+              <div class="mess-section">
+                <img src="/icons/mark-check.svg" alt="" />
+                <span>Smart employee onboarding in minutes</span>
+              </div>
+              <div class="mess-section">
+                <img src="/icons/mark-check.svg" alt="" />
+                <span>Real-time attendance & leave tracking</span>
+              </div>
+              <div class="mess-section">
+                <img src="/icons/mark-check.svg" alt="" />
+                <span>Automated payroll & compliance</span>
+              </div>
+            </div> -->
+          </div>
+          <section class="left-content">
+            <div class="stats">
+              <div class="stat-item">
+                <h2>12k+</h2>
+                <p>Companies</p>
+              </div>
+              <div class="stat-item">
+                <h2>98%</h2>
+                <p>Satisfaction</p>
+              </div>
+              <div class="stat-item">
+                <h2>4.9★</h2>
+                <p>Avg. Rating</p>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="rating">★ ★ ★ ★ ★</div>
+              <p class="testimonial">
+                "PeopleHQ cut our HR workload by 60%. Onboarding that took days now takes under an
+                hour."
+              </p>
+              <div class="user-info">
+                <div class="avatar"><img src="/images/profile.jpg" alt="" /></div>
+                <div>
+                  <h4>Sarah Mitchell</h4>
+                  <span>VP of People, TechCore Inc.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="right-section">
+        <div class="login-card">
+          <div class="login-header">
+            @if (isLogin) {
+              <h1>Welcome back 👋</h1>
+            } @else {
+              <h1>Get started today 🚀</h1>
+            }
+
+            @if (isLogin) {
+              <p>Sign in to access your employee portal</p>
+            } @else {
+              <p>Create your company workspace in minutes</p>
+            }
+          </div>
+          <nz-tabs [(nzSelectedIndex)]="selectedTabIndex" class="login-tabs">
+            <nz-tab (nzClick)="onTabClick('login')" nzTitle="Sign In">
+              <form nz-form [formGroup]="loginForm" (ngSubmit)="login()">
+                <nz-form-item nzLayout="vertical">
+                  <nz-form-label [nzRequired]="true">Email / Username</nz-form-label>
+                  <nz-form-control [nzErrorTip]="emailUserErrorTpl">
+                    <input
+                      nz-input
+                      type="email"
+                      formControlName="email"
+                      placeholder="Enter email or username"
+                    />
+                  </nz-form-control>
+                </nz-form-item>
+
+                <nz-form-item nzLayout="vertical">
+                  <nz-form-label [nzRequired]="true">Password</nz-form-label>
+                  <nz-form-control [nzErrorTip]="passwordErrorTpl">
+                    <nz-input-password
+                      [nzVisible]="passwordVisible"
+                      (nzVisibleChange)="passwordVisible = $event"
+                    >
+                      <input
+                        nz-input
+                        formControlName="password"
+                        placeholder="Enter your password"
+                      />
+                    </nz-input-password>
+                  </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-control [nzSpan]="24" [nzOffset]="0">
+                    <button nz-button nzType="primary" class="login-register-btn">
+                      Sign In to Dashboard →
+                    </button>
+                  </nz-form-control>
+                </nz-form-item>
+              </form>
+              <ng-template #emailUserErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>Email or Username is required.</span>
+                }
+              </ng-template>
+              <ng-template #passwordErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>Password is required.</span>
+                }
+                @if (control.hasError('minlength')) {
+                  <span>Password must be at least 6 characters.</span>
+                }
+              </ng-template>
+            </nz-tab>
+
+            <nz-tab (nzClick)="onTabClick('register')" nzTitle="Register">
+              <form nz-form [formGroup]="registerForm" (ngSubmit)="register()">
+                <div class="row">
+                  <nz-form-item class="form-group" nzLayout="vertical">
+                    <nz-form-label [nzRequired]="true">First Name</nz-form-label>
+                    <nz-form-control [nzErrorTip]="firstNameErrorTpl">
+                      <input nz-input formControlName="firstName" placeholder="First name" />
+                    </nz-form-control>
+                  </nz-form-item>
+
+                  <nz-form-item class="form-group" nzLayout="vertical">
+                    <nz-form-label [nzRequired]="true">Last Name</nz-form-label>
+                    <nz-form-control [nzErrorTip]="lastNameErrorTpl">
+                      <input nz-input formControlName="lastName" placeholder="Last name" />
+                    </nz-form-control>
+                  </nz-form-item>
+                </div>
+
+                <div class="row">
+                  <nz-form-item class="form-group" nzLayout="vertical">
+                    <nz-form-label [nzRequired]="true">User Name</nz-form-label>
+                    <nz-form-control [nzErrorTip]="userNameErrorTpl">
+                      <input nz-input formControlName="userName" placeholder="Username" />
+                    </nz-form-control>
+                  </nz-form-item>
+
+                  <nz-form-item class="form-group" nzLayout="vertical">
+                    <nz-form-label [nzRequired]="true">Role</nz-form-label>
+                    <nz-form-control [nzErrorTip]="roleErrorTpl">
+                      <nz-select formControlName="role" nzPlaceHolder="Select Role">
+                        <nz-option
+                          [nzValue]="RoleEnum.SuperAdmin"
+                          nzLabel="Super Admin"
+                        ></nz-option>
+                        <nz-option [nzValue]="RoleEnum.Admin" nzLabel="Admin"></nz-option>
+                        <nz-option [nzValue]="RoleEnum.User" nzLabel="User"></nz-option>
+                      </nz-select>
+                    </nz-form-control>
+                  </nz-form-item>
+                </div>
+
+                <!-- @if (showReferName) { -->
+                  <nz-form-item nzLayout="vertical">
+                    <nz-form-label [nzRequired]="true">Refer Name</nz-form-label>
+                    <nz-form-control [nzErrorTip]="referNameErrorTpl">
+                      <input nz-input formControlName="referName" placeholder="Refer Name" />
+                    </nz-form-control>
+                  </nz-form-item>
+                <!-- } -->
+
+                <nz-form-item nzLayout="vertical">
+                  <nz-form-label [nzRequired]="true">Work Email</nz-form-label>
+                  <nz-form-control [nzErrorTip]="emailErrorTpl">
+                    <input
+                      nz-input
+                      type="email"
+                      formControlName="email"
+                      placeholder="you@company.com"
+                    />
+                  </nz-form-control>
+                </nz-form-item>
+
+                <div class="row">
+                  <nz-form-item nzLayout="vertical">
+                    <nz-form-label [nzRequired]="true">Mobile No.</nz-form-label>
+                    <nz-form-control [nzErrorTip]="mobileErrorTpl">
+                      <input
+                        nz-input
+                        formControlName="mobileNumber"
+                        placeholder="Enter mobile No."
+                      />
+                    </nz-form-control>
+                  </nz-form-item>
+
+                  <nz-form-item nzLayout="vertical">
+                    <nz-form-label [nzRequired]="true">Password</nz-form-label>
+                    <nz-form-control [nzErrorTip]="passwordErrorTpl">
+                      <nz-input-password
+                        [nzVisible]="registerPasswordVisible"
+                        (nzVisibleChange)="registerPasswordVisible = $event"
+                      >
+                        <input nz-input formControlName="password" placeholder="Enter Password" />
+                      </nz-input-password>
+                    </nz-form-control>
+                  </nz-form-item>
+                </div>
+                <nz-form-item>
+                  <nz-form-control [nzSpan]="24" [nzOffset]="0">
+                    <button nz-button nzType="primary" class="login-register-btn">
+                      Create Free Account →
+                    </button>
+                  </nz-form-control>
+                </nz-form-item>
+              </form>
+              <ng-template #firstNameErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>First name is required.</span>
+                }
+              </ng-template>
+
+              <ng-template #lastNameErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>Last name is required.</span>
+                }
+              </ng-template>
+
+              <ng-template #userNameErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>User name is required.</span>
+                }
+              </ng-template>
+
+              <ng-template #roleErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>Please select a role.</span>
+                }
+              </ng-template>
+
+              <ng-template #referNameErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>Refer name is required.</span>
+                }
+              </ng-template>
+
+              <ng-template #emailErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>Email is required.</span>
+                }
+
+                @if (control.hasError('email')) {
+                  <span>Enter a valid email.</span>
+                }
+              </ng-template>
+
+              <ng-template #mobileErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>Mobile number is required.</span>
+                }
+
+                @if (control.hasError('pattern')) {
+                  <span>Enter a valid 10-digit mobile number.</span>
+                }
+              </ng-template>
+
+              <ng-template #passwordErrorTpl let-control>
+                @if (control.hasError('required')) {
+                  <span>Password is required.</span>
+                }
+
+                @if (control.hasError('minlength')) {
+                  <span>Password must be at least 8 characters.</span>
+                }
+              </ng-template></nz-tab
+            >
+          </nz-tabs>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

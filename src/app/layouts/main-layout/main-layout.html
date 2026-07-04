@@ -1,0 +1,39 @@
+<!-- <div class="main-layout">
+  <aside class="sidebar">
+    <app-sidebar></app-sidebar>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="header">
+      <app-header></app-header>
+    </header>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div> -->
+
+<nz-layout class="main-layout">
+  <nz-sider nzCollapsible [(nzCollapsed)]="isCollapsed" [nzTrigger]="null">
+    <app-sidebar></app-sidebar>
+  </nz-sider>
+  <nz-layout>
+    <nz-header>
+      <button
+        nz-button
+        nzType="primary"
+        nzShape="circle"
+        class="collapsed-btn"
+        (click)="isCollapsed = !isCollapsed"
+      >
+        >
+      </button>
+      <app-header></app-header>
+    </nz-header>
+    <nz-content>
+      <div class="inner-content"><router-outlet></router-outlet></div>
+    </nz-content>
+    <nz-footer>Nirvaana House Design ©{{ date.getFullYear() }} Implement By MJ Digital</nz-footer>
+  </nz-layout>
+</nz-layout>

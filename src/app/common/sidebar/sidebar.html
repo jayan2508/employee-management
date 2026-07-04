@@ -1,0 +1,90 @@
+<!-- <div class="side-bar" [class.expand]="isExpand()">
+  <div class="nav-conatiner">
+    <button class="expand-button" (click)="openSideBar()">
+      <span class="icon icon-chevron-right"></span>
+    </button>
+
+    <nav class="nav">
+      <div class="logo">
+        <span class="icon icon-logo"> </span>
+        <span class="label"> PeopleOS </span>
+      </div>
+
+      @for (menu of SidebarItem; track menu.id) {
+        <a [routerLink]="menu.route" routerLinkActive="active" class="route-link">
+          <span class="icon icon-{{ menu.icon }}"> </span>
+
+          <span class="label">
+            {{ menu.label }}
+          </span>
+        </a>
+      }
+    </nav>
+  </div>
+</div> -->
+
+<!-- <div class="logo"></div>
+<ul nz-menu nzTheme="dark" nzMode="inline">
+  <li nz-menu-item>
+    <span>File</span>
+  </li>
+</ul> -->
+
+<div class="sidebar">
+  <div class="logo-section">
+    <div class="logo">
+      <span class="icon icon-logo"> </span>
+    </div>
+    <span class="label"> Nirvaana </span>
+  </div>
+
+  <div class="menu-title">MAIN</div>
+
+  <ul nz-menu nzMode="inline" nzTheme="light" class="custom-menu">
+    <li nz-menu-item nzSelected>
+      <span nz-icon nzType="appstore"></span>
+      <span>Dashboard</span>
+
+      <span class="active-dot"></span>
+    </li>
+
+    <li nz-menu-item>
+      <span nz-icon nzType="team"></span>
+      <span>Employees</span>
+    </li>
+
+    <li nz-menu-item>
+      <span nz-icon nzType="bank"></span>
+      <span>Departments</span>
+    </li>
+
+    <li nz-menu-item>
+      <span nz-icon nzType="calendar"></span>
+      <span>Attendance</span>
+    </li>
+  </ul>
+
+  <div class="menu-title finance">FINANCE</div>
+
+  <ul nz-menu nzMode="inline" nzTheme="light" class="custom-menu">
+    <li nz-menu-item>
+      <span nz-icon nzType="clock-circle"></span>
+      <span>Leave & Time Off</span>
+    </li>
+
+    <li nz-menu-item>
+      <span nz-icon nzType="bar-chart"></span>
+      <span>Payroll</span>
+    </li>
+
+    <li nz-menu-item>
+      <span nz-icon nzType="file-text"></span>
+      <span>Reports</span>
+    </li>
+
+    <li nz-menu-item>
+      <span nz-icon nzType="setting"></span>
+      <span>Settings</span>
+    </li>
+  </ul>
+</div>
